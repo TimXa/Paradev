@@ -1,0 +1,32 @@
+name: Release probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Platforms to build and submit
+        type: choice
+        options: [all, ios, android]
+        default: all
+
+jobs:
+  build_ios:
+    name: Build iOS production
+    if: ${{ inputs.platform != 'android' }}
+    steps:
+      - run: echo build ios
+  build_android:
+    name: Build Android production
+    if: ${{ inputs.platform != 'ios' }}
+    steps:
+      - run: echo build android
+  upload_to_app_store_connect:
+    name: Upload iOS to App Store Connect
+    needs: [build_ios]
+    steps:
+      - run: echo upload ios
+  submit_to_play_production:
+    name: Submit Android to Play production
+    needs: [build_android]
+    steps:
+      - run: echo submit android
